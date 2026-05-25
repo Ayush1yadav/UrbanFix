@@ -1,0 +1,112 @@
+{
+  "users": [
+    {
+      "id": "u1",
+      "name": "Ayush Client",
+      "email": "user@test.com",
+      "password": "password",
+      "role": "user"
+    },
+    {
+      "id": "p1",
+      "name": "John Plumber",
+      "email": "john@test.com",
+      "password": "password",
+      "role": "provider"
+    },
+    {
+      "id": "p2",
+      "name": "Sarah Spark",
+      "email": "sarah@test.com",
+      "password": "password",
+      "role": "provider"
+    },
+    {
+      "id": "p3",
+      "name": "Mike Clean",
+      "email": "mike@test.com",
+      "password": "password",
+      "role": "provider"
+    },
+    {
+      "name": "ayush",
+      "email": "ayush@gmail.com",
+      "password": "0212",
+      "role": "user",
+      "id": "u_1776789962051"
+    },
+    {
+      "name": "sam",
+      "email": "sam@gmail.com",
+      "password": "1212",
+      "role": "provider",
+      "id": "u_1776789989633"
+    }
+  ],
+  "providers": [
+    {
+      "id": "prov1",
+      "userId": "p1",
+      "category": "plumber",
+      "costPerHour": 450,
+      "rating": 4.8,
+      "completedJobs": 124,
+      "description": "Expert plumber with 15 years of experience. Fully licensed.",
+      "services": [
+        "Pipe Leak Repair",
+        "Water Heater Installation",
+        "Drain Unclogging"
+      ]
+    },
+    {
+      "id": "prov2",
+      "userId": "p2",
+      "category": "electrician",
+      "costPerHour": 550,
+      "rating": 4.9,
+      "completedJobs": 89,
+      "description": "Master electrician for residential and commercial spaces.",
+      "services": [
+        "Wiring setup",
+        "Panel Upgrade",
+        "Fixture Installation"
+      ]
+    },
+    {
+      "id": "prov3",
+      "userId": "p3",
+      "category": "cleaning",
+      "costPerHour": 300,
+      "rating": 4.5,
+      "completedJobs": 210,
+      "description": "Detail-oriented cleaning services.",
+      "services": [
+        "Deep House Cleaning",
+        "Move-in/Move-out Cleaning",
+        "Office Cleaning"
+      ]
+    },
+    {
+      "userId": "u_1776789989633",
+      "category": "plumber",
+      "costPerHour": 1600,
+      "description": "Hi, I am a new provider on UrbanFix.",
+      "id": "prov_1776789989636",
+      "rating": 0,
+      "completedJobs": 3,
+      "services": []
+    }
+  ],
+  "bookings": [],
+  "reviews": [
+    {
+      "id": "r1",
+      "providerId": "prov1",
+      "userId": "u1",
+      "userName": "Ayush",
+      "rating": 5,
+      "text": "Fantastic work. Fixed my sink quickly!",
+      "date": "2023-10-01"
+    }
+  ]
+}

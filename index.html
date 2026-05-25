@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="UrbanFix - Find and book local service providers like plumbers, electricians, and tutors effortlessly.">
+    <title>UrbanFix - Local Service Finder</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo" id="nav-logo">
+                <img src="assets/logo.png" alt="UrbanFix Logo" style="height: 45px; width: auto;">
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <!-- Navigation links will be dynamically injected here based on auth state -->
+                <li><a href="#" class="nav-btn" data-target="home">Home</a></li>
+                <li><a href="#" class="nav-btn" data-target="services">Services</a></li>
+                <li><button class="btn btn-outline login-btn" id="nav-login-btn">Log In</button></li>
+                <li><button class="btn btn-primary register-btn" id="nav-register-btn">Sign Up</button></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main id="app-content">
+        <!-- Dynamic content will be loaded here -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content grid-3">
+            <div class="footer-col" style="max-width: 380px;">
+                <div class="footer-logo">
+                    <div class="uf-logo">UF</div>
+                    <span class="footer-head">UrbanFix</span>
+                </div>
+                <p class="footer-desc">Your trusted platform to find highly-rated, reliable local professionals for your everyday needs across Rajasthan.</p>
+                
+            </div>
+            
+            <div class="footer-col">
+                <h3>QUICK LINKS</h3>
+                <ul class="footer-links">
+                    <li><a href="#" class="nav-btn" data-target="home"><i class="fa-solid fa-chevron-right list-icon"></i> Home</a></li>
+                    <li><a href="#" class="nav-btn" data-target="services"><i class="fa-solid fa-chevron-right list-icon"></i> Find Services</a></li>
+                    <li><a href="#"><i class="fa-solid fa-chevron-right list-icon"></i> Top Providers</a></li>
+                    <li><a href="#"><i class="fa-solid fa-chevron-right list-icon"></i> How It Works</a></li>
+                    <li><a href="#"><i class="fa-solid fa-chevron-right list-icon"></i> Become a Provider</a></li>
+                    <li><a href="#"><i class="fa-solid fa-chevron-right list-icon"></i> About Us</a></li>
+                    <li><a href="/admin"><i class="fa-solid fa-lock list-icon"></i> Admin Portal</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>CONTACT US</h3>
+                <ul class="contact-info">
+                    <li><i class="fa-solid fa-envelope info-icon"></i> urbanfix@gmail.com</li>
+                    <li><i class="fa-solid fa-phone info-icon"></i> +91 98298 81648</li>
+                    <li><i class="fa-solid fa-location-dot info-icon"></i> Jaipur, Rajasthan — 302001</li>
+                    <li><i class="fa-solid fa-clock info-icon"></i> Mon – Sat, 9 AM – 7 PM</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <p>&copy; 2026 UrbanFix. All rights reserved. BCA Project by Ayush, Nishant & Sumit.</p>
+                <div class="footer-legal">
+                    <a href="#" class="nav-btn" data-target="privacy">Privacy Policy</a>
+                    <a href="#" class="nav-btn" data-target="terms">Terms of Service</a>
+                    <a href="#" class="nav-btn" data-target="sitemap">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Authentication Modal -->
+    <div class="modal overlay" id="auth-modal">
+        <div class="modal-content">
+            <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">Login</button>
+                    <button class="auth-tab" data-tab="register">Register</button>
+                </div>
+                
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form active">
+                    <h2>Welcome Back</h2>
+                    <p>Log in to manage your bookings and services.</p>
+                    <div class="input-group">
+                        <label for="login-email">Email</label>
+                        <i class="fa-solid fa-envelope input-icon"></i>
+                        <input type="email" id="login-email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="login-password">Password</label>
+                        <i class="fa-solid fa-lock input-icon"></i>
+                        <input type="password" id="login-password" placeholder="Enter your password" required>
+                    </div>
+                    <div class="error-msg" id="login-error"></div>
+                    <button type="submit" class="btn btn-primary full-width">Log In</button>
+                </form>
+
+                <!-- Register Form -->
+                <form id="register-form" class="auth-form">
+                    <h2>Join UrbanFix</h2>
+                    <p>Create an account to start booking or offering services.</p>
+                    <div class="input-group">
+                        <label for="reg-name">Full Name</label>
+                        <i class="fa-solid fa-user input-icon"></i>
+                        <input type="text" id="reg-name" placeholder="John Doe" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="reg-email">Email</label>
+                        <i class="fa-solid fa-envelope input-icon"></i>
+                        <input type="email" id="reg-email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="reg-password">Password</label>
+                        <i class="fa-solid fa-lock input-icon"></i>
+                        <input type="password" id="reg-password" placeholder="Create a password" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="reg-role">I want to...</label>
+                        <i class="fa-solid fa-users-gear input-icon"></i>
+                        <select id="reg-role" required>
+                            <option value="user">Find & Book Services (User)</option>
+                            <option value="provider">Offer Services (Provider)</option>
+                        </select>
+                    </div>
+                    <!-- Extra fields for Provider -->
+                    <div id="provider-fields" class="hidden form-row">
+                        <div class="input-group">
+                            <label for="reg-category">Primary Service Category</label>
+                            <i class="fa-solid fa-briefcase input-icon"></i>
+                            <select id="reg-category">
+                                <option value="plumber">Plumbing</option>
+                                <option value="electrician">Electrical</option>
+                                <option value="cleaning">Cleaning</option>
+                                <option value="tutor">Tutoring</option>
+                                <option value="handyman">General Handyman</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="reg-hourly-rate">Hourly Rate (₹)</label>
+                            <i class="fa-solid fa-indian-rupee-sign input-icon"></i>
+                            <input type="number" id="reg-hourly-rate" placeholder="e.g. 500" min="50">
+                        </div>
+                    </div>
+                    <div class="error-msg" id="reg-error"></div>
+                    <button type="submit" class="btn btn-primary full-width">Create Account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal overlay" id="booking-modal">
+        <div class="modal-content">
+            <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="booking-container">
+                <h2>Book Service</h2>
+                <div id="booking-provider-info" class="booking-header">
+                    <!-- Provider info injected here -->
+                </div>
+                <form id="booking-form">
+                    <input type="hidden" id="book-provider-id">
+                    <div class="input-group">
+                        <label for="book-service">Select Service</label>
+                        <select id="book-service" required>
+                            <!-- Injected -->
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="book-date">Date</label>
+                            <input type="date" id="book-date" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="book-time">Time</label>
+                            <select id="book-time" required>
+                                <option value="09:00">09:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="13:00">01:00 PM</option>
+                                <option value="14:00">02:00 PM</option>
+                                <option value="15:00">03:00 PM</option>
+                                <option value="16:00">04:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="book-hours">Estimated Hours</label>
+                            <input type="number" id="book-hours" value="1" min="1" max="8" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="book-offer-price">Bargain Offer (₹) <span class="text-muted text-sm">(Optional)</span></label>
+                            <i class="fa-solid fa-indian-rupee-sign input-icon"></i>
+                            <input type="number" id="book-offer-price" placeholder="Your custom price...">
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Task Selection Area -->
+                    <div class="task-selection-area" style="background: #ffffff; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #e9ecef; box-shadow: 0 2px 5px rgba(0,0,0,0.02);">
+                        <h4 style="margin-top: 0; margin-bottom: 12px; font-size: 1rem; color: #333; display: flex; align-items: center; gap: 8px;">
+                            <i class="fa-solid fa-list-check text-primary"></i> Work Details
+                        </h4>
+                        <div class="input-group">
+                            <label for="book-num-tasks" style="font-size: 0.9em; color: #555;">Number of Tasks</label>
+                            <select id="book-num-tasks" required style="background: #f8f9fa;">
+                                <option value="1">1 Task</option>
+                                <option value="2">2 Tasks</option>
+                                <option value="3">3 Tasks</option>
+                                <option value="4">4 Tasks</option>
+                                <option value="5">5 Tasks</option>
+                            </select>
+                        </div>
+                        <div id="dynamic-tasks-container">
+                            <div class="input-group mb-0">
+                                <label style="font-size: 0.9em; color: #555;">Task 1 Description</label>
+                                <input type="text" class="task-desc-input" placeholder="e.g. Fix the leaking pipe under the sink" required style="background: #f8f9fa;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="book-mobile">Mobile <span class="text-danger">*</span></label>
+                            <i class="fa-solid fa-phone input-icon"></i>
+                            <input type="tel" id="book-mobile" placeholder="e.g. 98298816..." required>
+                        </div>
+                        <div class="input-group">
+                            <label for="book-location">Location <span class="text-danger">*</span></label>
+                            <i class="fa-solid fa-location-dot input-icon"></i>
+                            <input type="text" id="book-location" placeholder="Maps link / Address" required>
+                        </div>
+                    </div>
+                    <div class="payment-section" style="background: #ffffff; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #e9ecef; box-shadow: 0 2px 5px rgba(0,0,0,0.02);">
+                        <h4 style="margin-top: 0; margin-bottom: 12px; font-size: 1rem; color: #333; display: flex; align-items: center; gap: 8px;">
+                            <i class="fa-solid fa-credit-card text-primary"></i> Payment Details
+                        </h4>
+                        <div class="input-group mb-0">
+                            <label style="font-size: 0.9em; color: #555;">Payment Method</label>
+                            <select id="book-payment-method" required style="background: #f8f9fa;">
+                                <option value="card">Credit/Debit Card</option>
+                                <option value="upi">UPI</option>
+                                <option value="netbanking">Net Banking</option>
+                            </select>
+                        </div>
+                        <div style="background: rgba(30,136,229,0.05); padding: 10px; border-radius: 6px; margin-top: 12px; border-left: 3px solid var(--primary-color);">
+                            <p style="font-size: 12px; color: #495057; margin-bottom: 0; line-height: 1.4;">
+                                <strong>Secure Payment:</strong> Payment is collected safely by UrbanFix right now. We assure providers get paid ONLY once all tasks are marked complete!
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div style="display: block; background: #ffffff; padding: 18px; border-radius: 8px; margin-bottom: 15px; border: 1px solid #e9ecef; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+                        <h4 style="margin-top: 0; margin-bottom: 12px; font-size: 1rem; color: #333; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #f1f3f5; padding-bottom: 8px;">
+                            <span style="display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-receipt text-primary"></i> Charges Breakdown</span>
+                        </h4>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 14px; color: #555;">
+                            <span>Service Cost:</span>
+                            <strong id="breakdown-service-cost" style="font-weight: 600; color: #333;">₹0</strong>
+                        </div>
+                         <div style="display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 14px; color: #555;">
+                            <span>Platform Fee (5%):</span>
+                            <strong id="breakdown-platform-fee" style="font-weight: 600; color: #333;">₹0</strong>
+                        </div>
+                        <div id="task-split-container" style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 13px; color: #868e96; background: #f8f9fa; padding: 4px 8px; border-radius: 4px;">
+                            <span>Est. Cost per Task <span id="breakdown-task-count">(1 task)</span>:</span>
+                            <span id="breakdown-per-task">₹0</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px; border-top: 1px dashed #ced4da; padding-top: 12px;">
+                            <span style="font-weight: 600; font-size: 1.1rem; color: #333;">Total Payable Now:</span>
+                            <span id="book-total-price" style="color: var(--primary-color); font-weight: 800; font-size: 1.3rem;">₹0</span>
+                        </div>
+                    </div>
+                    <div class="error-msg" id="booking-error"></div>
+                    <button type="submit" class="btn btn-primary full-width">Confirm Booking Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Modal -->
+    <div class="modal overlay" id="review-modal">
+        <div class="modal-content review-modal-content">
+            <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            <h2>Leave a Review</h2>
+            <form id="review-form">
+                <input type="hidden" id="review-booking-id">
+                <input type="hidden" id="review-provider-id">
+                <div class="rating-selector">
+                    <i class="fa-solid fa-star star-btn" data-rating="1"></i>
+                    <i class="fa-solid fa-star star-btn" data-rating="2"></i>
+                    <i class="fa-solid fa-star star-btn" data-rating="3"></i>
+                    <i class="fa-solid fa-star star-btn" data-rating="4"></i>
+                    <i class="fa-solid fa-star star-btn" data-rating="5"></i>
+                </div>
+                <input type="hidden" id="review-rating" value="0">
+                <div class="input-group" style="margin-top: 1rem;">
+                    <textarea id="review-text" rows="4" placeholder="Tell us about your experience..."></textarea>
+                </div>
+                <div class="error-msg" id="review-error"></div>
+                <button type="submit" class="btn btn-primary full-width">Submit Review</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal overlay" id="edit-profile-modal">
+        <div class="modal-content">
+            <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="booking-container">
+                <h2>Edit Profile & Experience</h2>
+                <form id="edit-profile-form">
+                    <div class="input-group">
+                        <label for="edit-profile-name">Display Name</label>
+                        <i class="fa-solid fa-user input-icon"></i>
+                        <input type="text" id="edit-profile-name" required>
+                    </div>
+                    <div class="input-group" style="padding-top: 5px;">
+                        <label for="edit-profile-desc">Work Experience & Biography</label>
+                        <textarea id="edit-profile-desc" rows="5" placeholder="Share your experience, licenses, and background..." required style="padding: 12px 15px; margin-top: 5px;"></textarea>
+                    </div>
+                    <div class="error-msg" id="edit-profile-error"></div>
+                    <button type="submit" class="btn btn-primary full-width">Save Changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications Container -->
+    <div id="toast-container"></div>
+
+    <!-- View Templates (Hidden, used by JS) -->
+    <template id="view-home">
+        <section class="hero">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <div class="trust-badge">
+                        <i class="fa-solid fa-bolt text-warning"></i> Trusted by 10,000+ customers in Rajasthan
+                    </div>
+                    <h1>Expert Services at <br/><span class="highlight-text">Your Fingertips</span></h1>
+                    <p>Find trusted local professionals for plumbing, electrical work, tutoring, and more. Fast, reliable, and just a click away.</p>
+                    <div class="hero-search-container">
+                        <div class="hero-search">
+                            <div class="search-input-group">
+                                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                                <input type="text" id="hero-search-input" placeholder="What service do you need?">
+                            </div>
+                            <div class="search-divider"></div>
+                            <div class="search-input-group">
+                                <i class="fa-solid fa-location-dot search-icon"></i>
+                                <input type="text" id="hero-location-input" placeholder="Jaipur, Rajasthan" value="Jaipur, Rajasthan">
+                            </div>
+                            <button class="btn btn-primary hero-btn" id="hero-search-btn"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+                        </div>
+                    </div>
+                    <div class="hero-actions">
+                        <button class="btn btn-provider" id="hero-become-provider-btn"><i class="fa-solid fa-screwdriver-wrench"></i> Become a Provider</button>
+                        <span class="hero-or">or</span>
+                        <a href="#" class="btn btn-categories nav-btn" data-target="services">Browse Categories <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="stats-banner" id="stats-section">
+            <div class="container stats-container">
+                <div class="stat-item">
+                    <h2><span class="counter" data-target="500">0</span>+</h2>
+                    <p>Verified Providers</p>
+                </div>
+                <div class="stat-item">
+                    <h2><span class="counter" data-target="10000">0</span>+</h2>
+                    <p>Jobs Completed</p>
+                </div>
+                <div class="stat-item">
+                    <h2><span class="counter" data-target="4.8" data-decimals="1">0</span></h2>
+                    <p>Average Rating</p>
+                </div>
+                <div class="stat-item">
+                    <h2><span class="counter" data-target="12">0</span>+</h2>
+                    <p>Cities Covered</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="container categories-section">
+            <div class="section-header-centered">
+                <h2 class="section-title mb-0">Popular Categories</h2>
+                <p class="section-subtitle text-muted mt-1">Choose from a wide range of verified local services</p>
+            </div>
+            
+            <div class="category-grid">
+                <div class="category-card" data-cat="plumber">
+                    <div class="cat-icon bg-light-blue color-blue"><i class="fa-solid fa-wrench"></i></div>
+                    <h3>Plumbing</h3>
+                    <p class="text-muted text-sm">120+ providers</p>
+                </div>
+                <div class="category-card" data-cat="electrician">
+                    <div class="cat-icon bg-light-orange color-orange"><i class="fa-solid fa-bolt"></i></div>
+                    <h3>Electrical</h3>
+                    <p class="text-muted text-sm">95+ providers</p>
+                </div>
+                <div class="category-card" data-cat="cleaning">
+                    <div class="cat-icon bg-light-green color-green"><i class="fa-solid fa-broom"></i></div>
+                    <h3>Cleaning</h3>
+                    <p class="text-muted text-sm">210+ providers</p>
+                </div>
+                <div class="category-card" data-cat="tutor">
+                    <div class="cat-icon bg-light-purple color-purple"><i class="fa-solid fa-book-open"></i></div>
+                    <h3>Tutoring</h3>
+                    <p class="text-muted text-sm">180+ providers</p>
+                </div>
+                <div class="category-card" data-cat="ac-repair">
+                    <div class="cat-icon bg-light-teal color-teal"><i class="fa-solid fa-snowflake"></i></div>
+                    <h3>AC Repair</h3>
+                    <p class="text-muted text-sm">60+ providers</p>
+                </div>
+                <div class="category-card" data-cat="carpentry">
+                    <div class="cat-icon bg-light-yellow color-yellow"><i class="fa-solid fa-hammer"></i></div>
+                    <h3>Carpentry</h3>
+                    <p class="text-muted text-sm">45+ providers</p>
+                </div>
+                <div class="category-card" data-cat="painting">
+                    <div class="cat-icon bg-light-red color-red"><i class="fa-solid fa-paint-roller"></i></div>
+                    <h3>Painting</h3>
+                    <p class="text-muted text-sm">70+ providers</p>
+                </div>
+                <div class="category-card" data-cat="salon">
+                    <div class="cat-icon bg-light-pink color-pink"><i class="fa-solid fa-scissors"></i></div>
+                    <h3>Salon</h3>
+                    <p class="text-muted text-sm">90+ providers</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="container how-it-works-section">
+            <div class="section-header-centered">
+                <h2 class="section-title mb-0">How It Works</h2>
+                <p class="section-subtitle text-muted mt-1">Get your task done in 3 simple steps</p>
+            </div>
+            
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Search a Service</h3>
+                    <p class="step-desc">Type what you need — plumbing, tutoring, cleaning — and add your location to find providers near you.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Choose a Provider</h3>
+                    <p class="step-desc">Browse verified profiles, read real customer reviews, check ratings and hourly rates before you decide.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Book & Relax</h3>
+                    <p class="step-desc">Book your slot instantly and track your provider in real time. Payment only after the job is done.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3 class="step-title">Rate & Review</h3>
+                    <p class="step-desc">Share your experience to help other customers and help great providers grow their business.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="container top-providers-section">
+            <h2 class="section-title">Top Rated Providers</h2>
+            <div class="provider-grid" id="home-top-providers">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+    </template>
+
+    <template id="view-services">
+        <section class="container page-section bg-light">
+            <div class="services-header">
+                <h1 class="section-title">Find Professionals</h1>
+                <div class="filters-container">
+                    <div class="filter-group">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="filter-search" placeholder="Search name or service...">
+                    </div>
+                    <div class="filter-group">
+                        <i class="fa-solid fa-filter"></i>
+                        <select id="filter-category">
+                            <option value="all">All Categories</option>
+                            <option value="plumber">Plumbing</option>
+                            <option value="electrician">Electrical</option>
+                            <option value="cleaning">Cleaning</option>
+                            <option value="tutor">Tutoring</option>
+                            <option value="handyman">General Handyman</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <i class="fa-solid fa-arrow-down-short-wide"></i>
+                        <select id="filter-sort">
+                            <option value="rating_desc">Top Rated (Ranking Algorithm)</option>
+                            <option value="price_asc">Price: Low to High</option>
+                            <option value="price_desc">Price: High to Low</option>
+                            <option value="jobs_desc">Most Experienced</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="provider-grid" id="services-provider-list">
+                <!-- Injected via JS -->
+            </div>
+            <div id="services-empty" class="hidden empty-state">
+                <i class="fa-solid fa-search"></i>
+                <h3>No providers found</h3>
+                <p>Try adjusting your search criteria.</p>
+            </div>
+        </section>
+    </template>
+
+    <template id="view-user-dashboard">
+        <section class="container page-section dashboard-section">
+            <div class="dashboard-header">
+                <div>
+                    <h1 class="section-title mb-0">My Dashboard</h1>
+                    <p class="text-muted">Welcome back, <span id="dash-user-name">User</span>!</p>
+                </div>
+                <button class="btn btn-outline" id="btn-logout-dash"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+            </div>
+            
+            <div class="dashboard-tabs">
+                <button class="dash-tab active" data-tab="db-bookings">My Bookings</button>
+            </div>
+            
+            <div class="dashboard-content">
+                <div id="db-bookings" class="tab-pane active">
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Provider</th>
+                                    <th>Service</th>
+                                    <th>Date & Time</th>
+                                    <th>Total Price</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="user-bookings-table">
+                                <!-- Injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="user-no-bookings" class="hidden empty-state">
+                        <i class="fa-solid fa-calendar-xmark"></i>
+                        <h3>No bookings yet</h3>
+                        <p>When you book a service, it will appear here.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="view-provider-dashboard">
+        <section class="container page-section dashboard-section">
+             <div class="dashboard-header">
+                <div>
+                    <h1 class="section-title mb-0">Provider Dashboard</h1>
+                    <p class="text-muted">Welcome back, <span id="p-dash-user-name">Provider</span>!</p>
+                </div>
+                <div>
+                     <button class="btn btn-primary mr-1" id="btn-edit-profile"><i class="fa-solid fa-pen"></i> Edit Profile</button>
+                    <button class="btn btn-outline" id="btn-logout-pdash"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+                </div>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon bg-blue"><i class="fa-solid fa-star"></i></div>
+                    <div class="stat-info">
+                        <h3>Rating</h3>
+                        <strong id="stat-rating">0.0</strong>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-green"><i class="fa-solid fa-check-double"></i></div>
+                    <div class="stat-info">
+                        <h3>Completed Jobs</h3>
+                        <strong id="stat-jobs">0</strong>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-yellow"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                    <div class="stat-info">
+                        <h3>Pending Requests</h3>
+                        <strong id="stat-pending">0</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-tabs mt-2">
+                <button class="dash-tab active" data-tab="pdb-requests">Booking Requests</button>
+                <button class="dash-tab" data-tab="pdb-history">Job History</button>
+                <button class="dash-tab" data-tab="pdb-services">My Services & Availability</button>
+            </div>
+            
+            <div class="dashboard-content">
+                <!-- Requests Tab -->
+                <div id="pdb-requests" class="tab-pane active">
+                    <div class="request-cards" id="provider-requests-list">
+                        <!-- Injected -->
+                    </div>
+                    <div id="provider-no-requests" class="hidden empty-state">
+                        <i class="fa-solid fa-inbox"></i>
+                        <h3>All caught up</h3>
+                        <p>You have no pending booking requests.</p>
+                    </div>
+                </div>
+                
+                <!-- History Tab -->
+                <div id="pdb-history" class="tab-pane">
+                     <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Client</th>
+                                    <th>Service</th>
+                                    <th>Date</th>
+                                    <th>Price</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="provider-history-table">
+                                <!-- Injected -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Services Tab -->
+                <div id="pdb-services" class="tab-pane">
+                    <div class="services-mgmt-container form-card">
+                        <h3>Manage Offered Services</h3>
+                        <p class="text-sm mb-1">List the specific services you provide (e.g. Pipe leak repair, Full house cleaning).</p>
+                        <form id="add-service-form" class="form-row-align">
+                            <div class="input-group" style="flex: 2;">
+                                <input type="text" id="new-service-name" placeholder="Service Name" required>
+                            </div>
+                            <div class="input-group" style="flex: 1;">
+                                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add Service</button>
+                            </div>
+                        </form>
+                        <ul class="service-list-managed" id="managed-services-list">
+                            <!-- Injected -->
+                        </ul>
+                    </div>
+                    
+                    <div class="availability-container form-card mt-2">
+                        <h3>Base Hourly Rate</h3>
+                        <div class="input-group w-50">
+                            <i class="fa-solid fa-indian-rupee-sign input-icon"></i>
+                            <input type="number" id="update-hourly-rate" min="10">
+                            <button class="btn btn-outline mt-1" id="btn-update-rate">Update Rate</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="view-provider-detail">
+        <section class="container page-section">
+            <button class="btn btn-text mb-1" id="btn-back-services"><i class="fa-solid fa-arrow-left"></i> Back to Services</button>
+            <div class="profile-layout" id="provider-profile-content">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+    </template>
+
+    <template id="view-admin-dashboard">
+        <section class="container page-section dashboard-section">
+             <div class="dashboard-header">
+                <div>
+                    <h1 class="section-title mb-0">Admin Dashboard</h1>
+                    <p class="text-muted">Welcome, Super Admin</p>
+                </div>
+                <div>
+                    <button class="btn btn-outline" id="btn-logout-admin"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+                </div>
+            </div>
+            
+            <div class="stats-grid mt-2">
+                <div class="stat-card">
+                    <div class="stat-icon bg-yellow"><i class="fa-solid fa-clock text-white"></i></div>
+                    <div class="stat-info">
+                        <h3>Pending Payouts</h3>
+                        <strong id="admin-total-pending">₹0</strong>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-green"><i class="fa-solid fa-check text-white"></i></div>
+                    <div class="stat-info">
+                        <h3>Total Paid Out</h3>
+                        <strong id="admin-total-paid">₹0</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-tabs mt-2">
+                <button class="dash-tab active" data-tab="admin-pending-tab">Pending Payments</button>
+                <button class="dash-tab" data-tab="admin-history-tab">Payment History</button>
+            </div>
+            
+            <div class="dashboard-content mt-2">
+                <!-- Pending Payments Tab -->
+                <div id="admin-pending-tab" class="tab-pane active">
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Service Taker</th>
+                                    <th>Provider</th>
+                                    <th>Provider Amount</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-bookings-list">
+                                <!-- Injected -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="admin-empty" class="hidden empty-state">
+                        <i class="fa-solid fa-check"></i>
+                        <h3>All settled</h3>
+                        <p>No pending payments to service providers.</p>
+                    </div>
+                </div>
+
+                <!-- Payment History Tab -->
+                <div id="admin-history-tab" class="tab-pane">
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Service Taker</th>
+                                    <th>Provider</th>
+                                    <th>Amount Paid</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-history-list">
+                                <!-- Injected -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="admin-history-empty" class="hidden empty-state">
+                        <i class="fa-solid fa-receipt"></i>
+                        <h3>No Payment History</h3>
+                        <p>You haven't made any payments to providers yet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- Privacy Policy Template -->
+    <template id="view-privacy">
+        <section class="container page-section" style="max-width: 800px; margin: 0 auto;">
+            <h1 class="section-title">Privacy Policy</h1>
+            <p class="text-muted">Effective Date: October 2026</p>
+            <div class="legal-content mt-2" style="line-height: 1.8;">
+                <h3>1. Information We Collect</h3>
+                <p>At UrbanFix, we collect basic user account information (like your name and email) and transactional data required to process service bookings. Location and contact data natively shared out during bookings are solely routed to verified Service Providers to perform the required duties.</p>
+                
+                <h3>2. How We Use It</h3>
+                <p>We use your data strictly to secure bookings, calculate billing amounts, and facilitate direct communication with Service Providers. We use cookies and local storage mechanisms to persist your web session.</p>
+                
+                <h3>3. Service Provider Terms</h3>
+                <p>If you are registered as a Service Provider, we publicly display your name, rating, and service category to Takers on the platform. Review content posted against your profile is permanently visible.</p>
+                
+                <h3>4. Data Management</h3>
+                <p>Your details are stored securely. Super Admins hold the cryptographic capability to process account deletions. If you need any data wiped, please contact us.</p>
+            </div>
+        </section>
+    </template>
+
+    <!-- Terms of Service Template -->
+    <template id="view-terms">
+        <section class="container page-section" style="max-width: 800px; margin: 0 auto;">
+            <h1 class="section-title">Terms of Service</h1>
+            <p class="text-muted">Effective Date: October 2026</p>
+            <div class="legal-content mt-2" style="line-height: 1.8;">
+                <h3>1. Acceptance of Terms</h3>
+                <p>By creating an account and transacting on UrbanFix, you consent to these user terms outlining your rights and obligations when hiring or providing labor.</p>
+
+                <h3>2. Platform Role</h3>
+                <p>UrbanFix acts exclusively as an intermediary platform connecting users who require labor with those looking to provide it. We deduct a flat 5% platform fee for facilitating transactions.</p>
+                
+                <h3>3. Provider Integrity</h3>
+                <p>We do not directly employ Service Providers. Takers should securely use the integrated rating & review systems to help maintain overall platform quality and provider honesty.</p>
+
+                <h3>4. Payment Settlements</h3>
+                <p>All customers are billed safely upfront. Payment settlements strictly hit Service Provider accounts immediately after the Administration verifies the status of the job completion.</p>
+            </div>
+        </section>
+    </template>
+
+    <!-- Sitemap Template -->
+    <template id="view-sitemap">
+        <section class="container page-section" style="max-width: 800px; margin: 0 auto;">
+            <h1 class="section-title">UrbanFix Sitemap</h1>
+            <p class="text-muted">Quick directory for all platform access points.</p>
+            <div class="legal-content mt-2" style="line-height: 1.8;">
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 10px;"><i class="fa-solid fa-chevron-right" style="color: var(--primary-color);"></i> <a href="#" class="nav-btn" data-target="home" style="color: var(--text-color); font-weight: 500;">Homepage</a></li>
+                    <li style="margin-bottom: 10px;"><i class="fa-solid fa-chevron-right" style="color: var(--primary-color);"></i> <a href="#" class="nav-btn" data-target="services" style="color: var(--text-color); font-weight: 500;">Find Services</a></li>
+                    <li style="margin-bottom: 10px;"><i class="fa-solid fa-chevron-right" style="color: var(--primary-color);"></i> <a href="/admin" style="color: var(--text-color); font-weight: 500;">Admin Portal Access</a></li>
+                    <li style="margin-bottom: 10px;"><i class="fa-solid fa-chevron-right" style="color: var(--primary-color);"></i> <a href="#" class="nav-btn" data-target="privacy" style="color: var(--text-color); font-weight: 500;">Privacy Policy</a></li>
+                    <li style="margin-bottom: 10px;"><i class="fa-solid fa-chevron-right" style="color: var(--primary-color);"></i> <a href="#" class="nav-btn" data-target="terms" style="color: var(--text-color); font-weight: 500;">Terms of Service</a></li>
+                </ul>
+            </div>
+        </section>
+    </template>
+
+    <!-- Scripts -->
+    <script src="js/store.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/user.js"></script>
+    <script src="js/provider.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
